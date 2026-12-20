@@ -1,0 +1,14 @@
+{
+  "title": "Checking mobile evidence reports: fictional tests of message selection, time limits and privacy",
+  "version": "0.1",
+  "date": "2026-12-20",
+  "type": "Software and synthetic test data",
+  "language": "en",
+  "keywords": [
+    "mobile forensics",
+    "report quality",
+    "timestamps",
+    "privacy"
+  ],
+  "description": "Twelve fictional message-selection cases and nine deliberate report errors. The recorded output documents a reference implementation under a fixed rule."
+}

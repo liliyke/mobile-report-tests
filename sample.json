@@ -1,0 +1,272 @@
+{
+  "A": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-15T14:02:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  },
+  "B": {
+    "cutoff": "2026-01-15T14:01:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "C": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "",
+        "text": "I saw the crash."
+      }
+    ],
+    "review": [
+      "M02",
+      "M03"
+    ]
+  },
+  "T1": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-15T09:02:00-05:00",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  },
+  "T2": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "T3": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": [
+      "M03"
+    ]
+  },
+  "T4": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": [
+      "M03"
+    ]
+  },
+  "T5": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-16T02:02:00+12:00",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  },
+  "P1": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "P2": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "P3": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": [
+      "M03"
+    ]
+  },
+  "P4": {
+    "cutoff": "2026-01-15T14:03:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-15T14:02:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  }
+}

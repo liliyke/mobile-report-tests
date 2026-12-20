@@ -1,0 +1,434 @@
+{
+  "version": "0.1",
+  "date": "2026-12-20",
+  "environment": "ChatGPT JavaScript (V8), run() on embedded fictional cases",
+  "note": "Ordered output events. Playback delay added for reading, not elapsed processing time.",
+  "events": [
+    {
+      "action": "Selection",
+      "case": "A",
+      "expected": "IIIO",
+      "observed": "IIIO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          },
+          {
+            "id": "M03",
+            "time": "2026-01-15T14:02:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "No. In the video Maya sent me."
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "B",
+      "expected": "IIOO",
+      "observed": "IIOO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:01:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "C",
+      "expected": "IRRO",
+      "observed": "IRRO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "",
+            "text": "I saw the crash."
+          }
+        ],
+        "review": [
+          "M02",
+          "M03"
+        ]
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "T1",
+      "expected": "IIIO",
+      "observed": "IIIO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          },
+          {
+            "id": "M03",
+            "time": "2026-01-15T09:02:00-05:00",
+            "pair": "1",
+            "thread": "A",
+            "text": "No. In the video Maya sent me."
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "T2",
+      "expected": "IIOO",
+      "observed": "IIOO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "T3",
+      "expected": "IIRO",
+      "observed": "IIRO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": [
+          "M03"
+        ]
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "T4",
+      "expected": "IIRO",
+      "observed": "IIRO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": [
+          "M03"
+        ]
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "T5",
+      "expected": "IIIO",
+      "observed": "IIIO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          },
+          {
+            "id": "M03",
+            "time": "2026-01-16T02:02:00+12:00",
+            "pair": "1",
+            "thread": "A",
+            "text": "No. In the video Maya sent me."
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "P1",
+      "expected": "IIOO",
+      "observed": "IIOO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "P2",
+      "expected": "IIOO",
+      "observed": "IIOO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "P3",
+      "expected": "IIRO",
+      "observed": "IIRO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:02:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          }
+        ],
+        "review": [
+          "M03"
+        ]
+      }
+    },
+    {
+      "action": "Selection",
+      "case": "P4",
+      "expected": "IIIO",
+      "observed": "IIIO",
+      "issues": [],
+      "output": {
+        "cutoff": "2026-01-15T14:03:00Z",
+        "report": [
+          {
+            "id": "M01",
+            "time": "2026-01-15T14:00:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "I saw the crash."
+          },
+          {
+            "id": "M02",
+            "time": "2026-01-15T14:01:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "From your window?"
+          },
+          {
+            "id": "M03",
+            "time": "2026-01-15T14:02:00Z",
+            "pair": "1",
+            "thread": "A",
+            "text": "No. In the video Maya sent me."
+          }
+        ],
+        "review": []
+      }
+    },
+    {
+      "action": "Fault injection",
+      "case": "A",
+      "changed": "missing allowed reply",
+      "flags": [
+        "report IDs"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "A",
+      "changed": "unrelated message",
+      "flags": [
+        "report IDs"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "B",
+      "changed": "later reply",
+      "flags": [
+        "report IDs"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "C",
+      "changed": "uncertain reply released",
+      "flags": [
+        "report IDs"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "C",
+      "changed": "review item lost",
+      "flags": [
+        "review IDs"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "A",
+      "changed": "changed wording",
+      "flags": [
+        "source mismatch"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "A",
+      "changed": "changed time",
+      "flags": [
+        "source mismatch"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "A",
+      "changed": "duplicate record",
+      "flags": [
+        "report IDs"
+      ]
+    },
+    {
+      "action": "Fault injection",
+      "case": "B",
+      "changed": "wrong cutoff",
+      "flags": [
+        "cutoff"
+      ]
+    }
+  ]
+}

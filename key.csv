@@ -1,0 +1,13 @@
+test,M01,M02,M03,M04
+A,I,I,I,O
+B,I,I,O,O
+C,I,R,R,O
+T1,I,I,I,O
+T2,I,I,O,O
+T3,I,I,R,O
+T4,I,I,R,O
+T5,I,I,I,O
+P1,I,I,O,O
+P2,I,I,O,O
+P3,I,I,R,O
+P4,I,I,I,O

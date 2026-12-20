@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mobile evidence reports | Personal rerun</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#1c3545;background:#f2f6f6;margin:0}
+main{max-width:900px;margin:auto;padding:36px 4vw 60px}
+header{padding-top:16px;border-top:6px solid #09635e}small{letter-spacing:1px;font-weight:700;color:#1c5a62}
+h1{font:clamp(32px,5vw,48px)/1.1 Georgia,serif;margin:15px 0}
+h2{font-size:1.2rem;margin:0 0 .4rem}p{margin:.75rem 0}section{background:white;border:1px solid #c9d9df;
+border-radius:9px;padding:22px;margin:18px 0}button{font:inherit;font-weight:600;color:white;background:#07565a;
+border-radius:5px;border:none;padding:10px 17px;margin:5px 12px 5px 0;cursor:pointer}
+button:disabled{background:#dfebec;color:#4d6169;cursor:default}button:focus{outline:3px solid #b67613}
+pre{font:15px/1.55 Consolas,monospace;white-space:pre-wrap;background:#133241;color:#f3f9fa;padding:18px;border-radius:6px}
+.note{color:#4f5f6c;font-size:.92rem}#check{font-weight:600;color:#0d6553}
+@media print{button{display:none}pre{color:black;background:white}section{break-inside:avoid}}
+</style></head>
+<body><main><header><small>MOBILE EVIDENCE REPORTING / 0.1 / OFFLINE</small>
+<h1>Check the video reply</h1>
+<p>Compare a fresh computation with the stored sample. Then remove one required reply from a copy and confirm the checker detects it. All messages are fictional.</p>
+</header>
+<section><h2>1. Run the tests on this computer</h2>
+<p>Nothing runs until you select the button. The check uses the 12 fixed cases and their written keys. It also tries nine deliberately altered reports.</p>
+<button id="start">Run all checks</button>
+<pre id="read" aria-live="polite">No local run yet.</pre>
+<p id="check"></p>
+<p class="note">For M01 through M04, I means include, R means send for separate review and O means omit. The expected key was available while the software was developed.</p></section>
+<section><h2>2. Inspect three outcomes</h2>
+<p>Check for the reply “No. In the video Maya sent me.” It belongs in A, is too late in B, and needs review in C. In all three cases the message about the keys stays out.</p>
+<pre id="example">Run the checks to see the actual report text and review IDs.</pre></section>
+<section><h2>3. Preserve the result</h2>
+<button id="save" disabled>Save my run record</button><button id="print" disabled>Print or save PDF</button>
+<p class="note">Save failed attempts as well as successes. The JSON file contains the time supplied by the computer, the outputs and the extra missing-reply test. Keep a separate note of the browser version and your own observations. A saved file alone does not prove who ran it.</p>
+</section>
+<p class="note">This helper uses the same selector and checker as check.js without any online services. It does not run a performance benchmark, perform an independent forensic review, or test a real phone. No account, message import or internet connection is needed.</p>
+</main><script>
+// check.js | Mobile report exercises 0.1 | 2026-12-20
+// Synthetic tests only. Draft prepared and run with ChatGPT.
+// Save as UTF-8. Run node check.js for the embedded examples.
+// Optional: node check.js candidate.json to score 12 submitted results.
+// With no file, no I/O beyond console output. No network or packages.
+"use strict";
+const fixtures = [{"name":"A","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIIO"},
+{"name":"B","cutoff":"2026-01-15T14:01:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"C","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IRRO"},
+{"name":"T1","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T09:02:00-05:00","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIIO"},
+{"name":"T2","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:01Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"T3","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIRO"},
+{"name":"T4","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIRO"},
+{"name":"T5","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-16T02:02:00+12:00","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIIO"},
+{"name":"P1","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"2","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"P2","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"B","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"P3","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIRO"},
+{"name":"P4","cutoff":"2026-01-15T14:03:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:01Z","pair":"1","thread":"A","text":"Can you send it?"}],"key":"IIIO"}];
+function instant(s) {
+  if (typeof s !== "string" ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(s)) return NaN;
+  return Date.parse(s);
+}
+// Four fixed records, each exercise has a permitted starting message.
+// The function receives no answer key. Only compare supplied exercises.
+function select(rows, cutoff) {
+  const a = rows[0], start = instant(a.time), end = instant(cutoff);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end < start)
+    throw Error("Invalid starting message or cutoff");
+  const report = [{...a}], review = [], replies = [];
+  for (const r of rows.slice(1)) {
+    if (r.pair !== a.pair) continue;
+    if (r.thread && a.thread && a.thread !== r.thread) continue;
+    const t = instant(r.time);
+    if (t < start || t > end) continue;
+    if (!Number.isFinite(t) || !a.thread || !r.thread) {
+      review.push(r.id);
+      continue;
+    }
+    replies.push({...r});
+  }
+  replies.sort((x,y) => instant(x.time)-instant(y.time) ||
+      x.id.localeCompare(y.id));
+  report.push(...replies.slice(0,2));
+  return {cutoff,report,review};
+}
+// Report rows are complete source records. Review is a separate ID list.
+// Compare exact source fields, order, omissions, extras and duplicates.
+function audit(c, got) {
+  const issues = [];
+  if (!got || !Array.isArray(got.report) || !Array.isArray(got.review))
+    return ["malformed result"];
+  const fields = x => Object.keys(x).sort().join("|");
+  if (fields(got)!=="cutoff|report|review") issues.push("unexpected fields");
+  if (got.cutoff!==c.cutoff) issues.push("cutoff");
+  const want = sign => c.rows.filter((r,i)=>c.key[i]===sign).map(r=>r.id);
+  const same = (a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if (!same(got.report.map(r=>r && r.id),want("I"))) issues.push("report IDs");
+  if (!same(got.review,want("R"))) issues.push("review IDs");
+  for (const r of got.report) {
+    const x = c.rows.find(row=>r && row.id===r.id);
+    if (!x || fields(x)!==fields(r) || Object.keys(x).some(k=>r[k]!==x[k]))
+      issues.push("source mismatch");
+  }
+  return issues;
+}
+function vector(c,g) {
+  return c.rows.map(r=>g.report.some(x=>x && x.id===r.id) ?
+    "I" : g.review.includes(r.id) ? "R":"O").join("");
+}
+function observe(input) {
+  const logs = [], baseline = {};
+  for (const c of fixtures) {
+    const g = input===undefined ? select(c.rows,c.cutoff) : input?.[c.name];
+    const issues = audit(c,g);
+    const actual = issues.includes("malformed result") ? "----" : vector(c,g);
+    logs.push({test:c.name,key:c.key,actual,issues});
+    baseline[c.name] = g;
+  }
+  if(input!==undefined && (!input || Object.keys(input).length!==fixtures.length ||
+      Object.keys(input).some(k=>!fixtures.some(c=>c.name===k))))
+    throw Error("Expected exactly the 12 supplied test names");
+  return {logs,baseline};
+}
+function controls() {
+  const changes = [
+    ["missing allowed reply",0,g=>g.report.pop()],
+    ["unrelated message",0,(g,c)=>g.report.push({...c.rows[3]})],
+    ["later reply",1,(g,c)=>g.report.push({...c.rows[2]})],
+    ["uncertain reply released",2,(g,c)=>g.report.push({...c.rows[2]})],
+    ["review item lost",2,g=>g.review.pop()],
+    ["changed wording",0,g=>g.report[0].text="I saw it."],
+    ["changed time",0,g=>g.report[0].time=g.report[1].time],
+    ["duplicate record",0,g=>g.report.push({...g.report[1]})],
+    ["wrong cutoff",1,g=>g.cutoff=fixtures[0].cutoff]
+  ];
+  return changes.map(([change,i,mutate])=>{
+    const c = fixtures[i], g = select(c.rows,c.cutoff);
+    mutate(g,c);
+    return {test:c.name,change,flags:audit(c,g)};
+  });
+}
+function run(input) {
+  const {logs,baseline} = observe(input), faults = controls();
+  return {version:"0.1",logs,baseline,faults,
+    passed:logs.filter(l=>!l.issues.length).length,
+    detected:faults.filter(f=>f.flags.length).length};
+}
+if (typeof module!=="undefined" && typeof require==="function" &&
+    require.main===module) {
+  const input = process.argv[2] ?
+    JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8")
+      .replace(/^\uFEFF/,"")) : undefined;
+  const out = run(input);
+  console.log(JSON.stringify(out,null,2));
+  if (out.passed!==12 || out.detected!==9) process.exitCode=1;
+}
+const stored={
+  "A": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-15T14:02:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  },
+  "B": {
+    "cutoff": "2026-01-15T14:01:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "C": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "",
+        "text": "I saw the crash."
+      }
+    ],
+    "review": [
+      "M02",
+      "M03"
+    ]
+  },
+  "T1": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-15T09:02:00-05:00",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  },
+  "T2": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "T3": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": [
+      "M03"
+    ]
+  },
+  "T4": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": [
+      "M03"
+    ]
+  },
+  "T5": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-16T02:02:00+12:00",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  },
+  "P1": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "P2": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": []
+  },
+  "P3": {
+    "cutoff": "2026-01-15T14:02:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      }
+    ],
+    "review": [
+      "M03"
+    ]
+  },
+  "P4": {
+    "cutoff": "2026-01-15T14:03:00Z",
+    "report": [
+      {
+        "id": "M01",
+        "time": "2026-01-15T14:00:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "I saw the crash."
+      },
+      {
+        "id": "M02",
+        "time": "2026-01-15T14:01:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "From your window?"
+      },
+      {
+        "id": "M03",
+        "time": "2026-01-15T14:02:00Z",
+        "pair": "1",
+        "thread": "A",
+        "text": "No. In the video Maya sent me."
+      }
+    ],
+    "review": []
+  }
+};
+function personalRun(){
+  const actual=run();
+  const submitted=run(stored);
+  const hasSameOutput=JSON.stringify(actual.baseline)===JSON.stringify(stored);
+  const copy=JSON.parse(JSON.stringify(stored));
+  copy.A.report=copy.A.report.filter(m=>m.id!=="M03");
+  const changed=run(copy);
+  const challenge=changed.logs.find(x=>x.test==="A");
+  const expected=actual.passed===12 && actual.detected===9 && submitted.passed===12 &&
+    hasSameOutput && changed.passed===11 && challenge.issues.includes("report IDs");
+  return {utc:new Date().toISOString(),kind:"New local run of 0.1 on fixed synthetic inputs",
+    expected,actual,storedSamplePassed:submitted.passed,hasSameOutput,
+    control:{action:"Removed M03 from the A report in a separate copy",matches:changed.passed,
+      detail:challenge,changedOutput:copy.A}};
+}
+const find=id=>document.getElementById(id);
+let last=null;
+find("start").onclick=()=>{
+  last=personalRun();
+  const a=last.actual;
+  find("read").textContent=[
+    last.utc,
+    "Cases matched           "+a.passed+"/12",
+    "Inserted faults caught  "+a.detected+"/9",
+    "Saved sample matched    "+last.storedSamplePassed+"/12",
+    "Exact sample agreement  "+last.hasSameOutput,
+    "After removing M03      "+last.control.matches+"/12 (expect 11)",
+    "A flag                  "+last.control.detail.issues.join(", "),
+    "", "Test   Expected   Observed",
+    ...a.logs.map(x=>x.test.padEnd(7)+x.key.padEnd(11)+x.actual)
+  ].join("\n");
+  find("example").textContent=["A","B","C"].map(n=>{
+    const g=a.baseline[n];
+    return "Case "+n+"  /  through "+g.cutoff+"\n"+
+      g.report.map(x=>x.id+"  "+x.text).join("\n")+
+      "\nSeparate review: "+(g.review.join(", ")||"none");
+  }).join("\n\n");
+  find("check").textContent=last.expected?"The run matched the reference checks.":"Unexpected result. Save it and review the differences.";
+  find("save").disabled=false;find("print").disabled=false;
+};
+find("save").onclick=()=>{
+  if(!last)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;
+  a.download="mobile-report-run-"+last.utc.replace(/[:.]/g,"-")+".json";
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+find("print").onclick=()=>window.print();
+</script></body></html>

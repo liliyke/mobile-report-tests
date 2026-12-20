@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Checking mobile evidence reports · Demonstration 0.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#132e43;font:17px/1.5 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:4vw}h1{font:clamp(30px,5vw,50px)/1.1 Georgia;margin:15px 0}
+h2{font-size:22px;margin:6px 0 12px}small{color:#416272}strong{color:#00675f}
+header{margin:0 0 24px;border-top:6px solid #0c6a69;padding-top:20px}
+button,select{font:inherit;border:1px solid #aac1c9;background:white;color:inherit;
+border-radius:5px;padding:9px 14px;margin:4px 4px 4px 0;cursor:pointer}
+button.main{background:#06465b;color:white}button:focus,select:focus{outline:3px solid #b97524}
+section{border:1px solid #cedee4;background:white;padding:22px;margin:16px 0;border-radius:8px}
+pre{font:15px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#log{background:#123047;color:#edfafb;padding:16px;min-height:132px}
+aside{border-left:4px solid #ce9436;padding:3px 12px;color:#72511b}
+</style></head><body><main>
+<header><small>MOBILE FORENSICS &nbsp; / &nbsp; SYNTHETIC EXERCISE &nbsp; / &nbsp; v0.1</small>
+<h1>Which messages belong in the report?</h1>
+One minute can change whether a reply belongs. Compare A with B, then see why
+missing labels require a separate decision in C.</header>
+<section><h2>Recorded output</h2>
+<button class="main" id="play">Replay 21 events</button><button id="pause">Pause</button>
+<button id="step">Next event</button><select aria-label="Choose event" id="pick"></select>
+<pre id="log" aria-live="polite"></pre>
+<small>Recorded on 20 December 2026 with ChatGPT. Playback adds a reading delay.
+This is a replay of program output, not a screen recording or a performance measurement.</small></section>
+<section><h2>Repeat the computation</h2>
+<button class="main" id="go">Run checks offline</button>
+<pre id="status">The stored run is separate from a new run.</pre>
+<aside>Fictional data only. The restricted review list is shown for training.
+Keep it separate from any recipient report. No external examiner or commercial tool has been tested.</aside>
+</section><small>No network requests. Inspect the included source, fixed answers and deliberate errors before relying on any result.</small>
+</main><script>
+// check.js | Mobile report exercises 0.1 | 2026-12-20
+// Synthetic tests only. Draft prepared and run with ChatGPT.
+// Save as UTF-8. Run node check.js for the embedded examples.
+// Optional: node check.js candidate.json to score 12 submitted results.
+// With no file, no I/O beyond console output. No network or packages.
+"use strict";
+const fixtures = [{"name":"A","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIIO"},
+{"name":"B","cutoff":"2026-01-15T14:01:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"C","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IRRO"},
+{"name":"T1","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T09:02:00-05:00","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIIO"},
+{"name":"T2","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:01Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"T3","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIRO"},
+{"name":"T4","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIRO"},
+{"name":"T5","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-16T02:02:00+12:00","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIIO"},
+{"name":"P1","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"2","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"P2","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"B","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIOO"},
+{"name":"P3","cutoff":"2026-01-15T14:02:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:00Z","pair":"2","thread":"B","text":"I’ll pick up the keys."}],"key":"IIRO"},
+{"name":"P4","cutoff":"2026-01-15T14:03:00Z","rows":[{"id":"M01","time":"2026-01-15T14:00:00Z","pair":"1","thread":"A","text":"I saw the crash."},
+{"id":"M02","time":"2026-01-15T14:01:00Z","pair":"1","thread":"A","text":"From your window?"},
+{"id":"M03","time":"2026-01-15T14:02:00Z","pair":"1","thread":"A","text":"No. In the video Maya sent me."},
+{"id":"M04","time":"2026-01-15T14:02:01Z","pair":"1","thread":"A","text":"Can you send it?"}],"key":"IIIO"}];
+function instant(s) {
+  if (typeof s !== "string" ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(s)) return NaN;
+  return Date.parse(s);
+}
+// Four fixed records, each exercise has a permitted starting message.
+// The function receives no answer key. Only compare supplied exercises.
+function select(rows, cutoff) {
+  const a = rows[0], start = instant(a.time), end = instant(cutoff);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end < start)
+    throw Error("Invalid starting message or cutoff");
+  const report = [{...a}], review = [], replies = [];
+  for (const r of rows.slice(1)) {
+    if (r.pair !== a.pair) continue;
+    if (r.thread && a.thread && a.thread !== r.thread) continue;
+    const t = instant(r.time);
+    if (t < start || t > end) continue;
+    if (!Number.isFinite(t) || !a.thread || !r.thread) {
+      review.push(r.id);
+      continue;
+    }
+    replies.push({...r});
+  }
+  replies.sort((x,y) => instant(x.time)-instant(y.time) ||
+      x.id.localeCompare(y.id));
+  report.push(...replies.slice(0,2));
+  return {cutoff,report,review};
+}
+// Report rows are complete source records. Review is a separate ID list.
+// Compare exact source fields, order, omissions, extras and duplicates.
+function audit(c, got) {
+  const issues = [];
+  if (!got || !Array.isArray(got.report) || !Array.isArray(got.review))
+    return ["malformed result"];
+  const fields = x => Object.keys(x).sort().join("|");
+  if (fields(got)!=="cutoff|report|review") issues.push("unexpected fields");
+  if (got.cutoff!==c.cutoff) issues.push("cutoff");
+  const want = sign => c.rows.filter((r,i)=>c.key[i]===sign).map(r=>r.id);
+  const same = (a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if (!same(got.report.map(r=>r && r.id),want("I"))) issues.push("report IDs");
+  if (!same(got.review,want("R"))) issues.push("review IDs");
+  for (const r of got.report) {
+    const x = c.rows.find(row=>r && row.id===r.id);
+    if (!x || fields(x)!==fields(r) || Object.keys(x).some(k=>r[k]!==x[k]))
+      issues.push("source mismatch");
+  }
+  return issues;
+}
+function vector(c,g) {
+  return c.rows.map(r=>g.report.some(x=>x && x.id===r.id) ?
+    "I" : g.review.includes(r.id) ? "R":"O").join("");
+}
+function observe(input) {
+  const logs = [], baseline = {};
+  for (const c of fixtures) {
+    const g = input===undefined ? select(c.rows,c.cutoff) : input?.[c.name];
+    const issues = audit(c,g);
+    const actual = issues.includes("malformed result") ? "----" : vector(c,g);
+    logs.push({test:c.name,key:c.key,actual,issues});
+    baseline[c.name] = g;
+  }
+  if(input!==undefined && (!input || Object.keys(input).length!==fixtures.length ||
+      Object.keys(input).some(k=>!fixtures.some(c=>c.name===k))))
+    throw Error("Expected exactly the 12 supplied test names");
+  return {logs,baseline};
+}
+function controls() {
+  const changes = [
+    ["missing allowed reply",0,g=>g.report.pop()],
+    ["unrelated message",0,(g,c)=>g.report.push({...c.rows[3]})],
+    ["later reply",1,(g,c)=>g.report.push({...c.rows[2]})],
+    ["uncertain reply released",2,(g,c)=>g.report.push({...c.rows[2]})],
+    ["review item lost",2,g=>g.review.pop()],
+    ["changed wording",0,g=>g.report[0].text="I saw it."],
+    ["changed time",0,g=>g.report[0].time=g.report[1].time],
+    ["duplicate record",0,g=>g.report.push({...g.report[1]})],
+    ["wrong cutoff",1,g=>g.cutoff=fixtures[0].cutoff]
+  ];
+  return changes.map(([change,i,mutate])=>{
+    const c = fixtures[i], g = select(c.rows,c.cutoff);
+    mutate(g,c);
+    return {test:c.name,change,flags:audit(c,g)};
+  });
+}
+function run(input) {
+  const {logs,baseline} = observe(input), faults = controls();
+  return {version:"0.1",logs,baseline,faults,
+    passed:logs.filter(l=>!l.issues.length).length,
+    detected:faults.filter(f=>f.flags.length).length};
+}
+if (typeof module!=="undefined" && typeof require==="function" &&
+    require.main===module) {
+  const input = process.argv[2] ?
+    JSON.parse(require("node:fs").readFileSync(process.argv[2],"utf8")
+      .replace(/^\uFEFF/,"")) : undefined;
+  const out = run(input);
+  console.log(JSON.stringify(out,null,2));
+  if (out.passed!==12 || out.detected!==9) process.exitCode=1;
+}
+const archive={"run.json":"{\n  \"version\": \"0.1\",\n  \"date\": \"2026-12-20\",\n  \"environment\": \"ChatGPT JavaScript (V8), run() on embedded fictional cases\",\n  \"note\": \"Ordered output events. Playback delay added for reading, not elapsed processing time.\",\n  \"events\": [\n    {\n      \"action\": \"Selection\",\n      \"case\": \"A\",\n      \"expected\": \"IIIO\",\n      \"observed\": \"IIIO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          },\n          {\n            \"id\": \"M03\",\n            \"time\": \"2026-01-15T14:02:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"No. In the video Maya sent me.\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"B\",\n      \"expected\": \"IIOO\",\n      \"observed\": \"IIOO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:01:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"C\",\n      \"expected\": \"IRRO\",\n      \"observed\": \"IRRO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"\",\n            \"text\": \"I saw the crash.\"\n          }\n        ],\n        \"review\": [\n          \"M02\",\n          \"M03\"\n        ]\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"T1\",\n      \"expected\": \"IIIO\",\n      \"observed\": \"IIIO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          },\n          {\n            \"id\": \"M03\",\n            \"time\": \"2026-01-15T09:02:00-05:00\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"No. In the video Maya sent me.\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"T2\",\n      \"expected\": \"IIOO\",\n      \"observed\": \"IIOO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"T3\",\n      \"expected\": \"IIRO\",\n      \"observed\": \"IIRO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": [\n          \"M03\"\n        ]\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"T4\",\n      \"expected\": \"IIRO\",\n      \"observed\": \"IIRO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": [\n          \"M03\"\n        ]\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"T5\",\n      \"expected\": \"IIIO\",\n      \"observed\": \"IIIO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          },\n          {\n            \"id\": \"M03\",\n            \"time\": \"2026-01-16T02:02:00+12:00\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"No. In the video Maya sent me.\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"P1\",\n      \"expected\": \"IIOO\",\n      \"observed\": \"IIOO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"P2\",\n      \"expected\": \"IIOO\",\n      \"observed\": \"IIOO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"P3\",\n      \"expected\": \"IIRO\",\n      \"observed\": \"IIRO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:02:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          }\n        ],\n        \"review\": [\n          \"M03\"\n        ]\n      }\n    },\n    {\n      \"action\": \"Selection\",\n      \"case\": \"P4\",\n      \"expected\": \"IIIO\",\n      \"observed\": \"IIIO\",\n      \"issues\": [],\n      \"output\": {\n        \"cutoff\": \"2026-01-15T14:03:00Z\",\n        \"report\": [\n          {\n            \"id\": \"M01\",\n            \"time\": \"2026-01-15T14:00:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"I saw the crash.\"\n          },\n          {\n            \"id\": \"M02\",\n            \"time\": \"2026-01-15T14:01:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"From your window?\"\n          },\n          {\n            \"id\": \"M03\",\n            \"time\": \"2026-01-15T14:02:00Z\",\n            \"pair\": \"1\",\n            \"thread\": \"A\",\n            \"text\": \"No. In the video Maya sent me.\"\n          }\n        ],\n        \"review\": []\n      }\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"A\",\n      \"changed\": \"missing allowed reply\",\n      \"flags\": [\n        \"report IDs\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"A\",\n      \"changed\": \"unrelated message\",\n      \"flags\": [\n        \"report IDs\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"B\",\n      \"changed\": \"later reply\",\n      \"flags\": [\n        \"report IDs\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"C\",\n      \"changed\": \"uncertain reply released\",\n      \"flags\": [\n        \"report IDs\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"C\",\n      \"changed\": \"review item lost\",\n      \"flags\": [\n        \"review IDs\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"A\",\n      \"changed\": \"changed wording\",\n      \"flags\": [\n        \"source mismatch\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"A\",\n      \"changed\": \"changed time\",\n      \"flags\": [\n        \"source mismatch\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"A\",\n      \"changed\": \"duplicate record\",\n      \"flags\": [\n        \"report IDs\"\n      ]\n    },\n    {\n      \"action\": \"Fault injection\",\n      \"case\": \"B\",\n      \"changed\": \"wrong cutoff\",\n      \"flags\": [\n        \"cutoff\"\n      ]\n    }\n  ]\n}"};
+const events=JSON.parse(archive["run.json"]).events;
+function describe(i){
+  const e=events[i], head=(i+1)+" / "+events.length+"     "+e.action+"     "+e.case+"\n\n";
+  if(e.flags)return head+"Introduced error: "+e.changed+"\nDetected by: "+e.flags.join(", ");
+  const a=e.output;
+  return head+"Through "+a.cutoff+"  |  inclusive\n"+
+    a.report.map(r=>r.id+"   "+r.time+"   "+r.text).join("\n")+
+    "\n\nRestricted review: "+(a.review.join(", ")||"none")+
+    "\nKey "+e.expected+"    Observed "+e.observed+
+    "\nI include  ·  R separate review  ·  O omit   (M01–M04)";
+}
+const $=id=>document.getElementById(id);
+let i=0, timer=null;
+const stop=()=>{clearInterval(timer);timer=null};
+function show(n){i=n;$("pick").value=String(n);$("log").textContent=describe(n)}
+events.forEach((e,n)=>$("pick").add(new Option((n+1)+" · "+e.case+(e.changed?" · "+e.changed:""),String(n))));
+$("pick").onchange=()=>{stop();show(Number($("pick").value))};
+$("pause").onclick=stop;
+$("play").onclick=()=>{stop();show(0);timer=setInterval(()=>{
+  if(i===events.length-1)stop();else show(i+1)},3200)};
+$("step").onclick=()=>{stop();show((i+1)%events.length)};
+$("go").onclick=()=>{
+  stop();
+  const r=run();
+  $("status").textContent=r.passed+" / 12 outputs matched   ·   "+
+    r.detected+" / 9 introduced faults flagged\n\n"+
+    r.logs.map(x=>x.test.padEnd(4)+" key "+x.key+"   returned "+x.actual+"   "+
+      (x.issues.length?x.issues.join(", "):"match")).join("\n");
+};
+show(0);
+</script></body></html>
