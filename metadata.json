@@ -10,5 +10,16 @@
     "timestamps",
     "privacy"
   ],
-  "description": "Twelve fictional message-selection cases and nine deliberate report errors. The recorded output documents a reference implementation under a fixed rule."
+  "description": "Twelve fictional message-selection cases and nine deliberate report errors. The recorded output documents a reference implementation under a fixed rule.",
+  "creator": {
+    "givenName": "Isaac",
+    "familyName": "Ojeh"
+  },
+  "repository": "https://github.com/liliyke/mobile-report-tests",
+  "licenses": {
+    "softwareAndFormulas": "MIT",
+    "dataAndDocumentation": "CC-BY-4.0",
+    "scope": "LICENSE-DATA.md"
+  },
+  "development": "ChatGPT assisted with cases, code, reference answers, the recorded run, browser pages and documentation. The tests were developed within one project."
 }

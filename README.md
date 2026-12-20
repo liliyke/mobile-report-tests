@@ -1,6 +1,6 @@
 # Checking mobile evidence reports
 
-Version 0.1 · Twelve fictional cases and nine deliberately faulty reports
+**Isaac Ojeh** · Version 0.1 · Twelve fictional cases and nine deliberately faulty reports
 
 “I saw the crash.” The third message reveals that the speaker saw a video.
 Should a report contain that reply? In A it belongs, in B it falls after
@@ -63,10 +63,23 @@ No real device was examined. These checks assess agreement with a fixed
 rule. They establish no examiner consensus, legal authority, commercial
 tool accuracy, adoption or time savings. Use fictional data only.
 
-## Development record
+## Authorship and AI assistance
 
 A–C adapt an existing four-message fictional exercise. ChatGPT assisted
 with the additional cases, fixed date, code, reference answers, recording,
 browser pages and documentation. The expected answers and implementation
 were developed within the same project. A personal rerun is a separate
 record. See protocol.md for guidance on documenting further tests.
+
+## Citation and reuse
+
+Isaac Ojeh. *Checking mobile evidence reports: fictional tests of message
+selection, time limits and privacy*. Version 0.1. [Project repository](https://github.com/liliyke/mobile-report-tests).
+Use [CITATION.cff](CITATION.cff) for a machine-readable citation.
+Include the version or commit you used so a reader can repeat your check.
+
+- Software and spreadsheet formulas use the [MIT License](LICENSE).
+- Synthetic data, recorded results and documentation use
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  The [license guide](LICENSE-DATA.md) covers embedded examples and
+  explains how to credit adaptations.

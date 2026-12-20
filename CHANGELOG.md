@@ -8,3 +8,6 @@ changed rule or code, revised outcome, remaining limits and review date.
 Added an offline browser rerun, saved result comparison and an extra
 missing-reply check using a copy. The replay page is static and has no
 export function. The case data, checker and recorded results are unchanged.
+
+Added author credit, a citation and separate licensing terms for software,
+synthetic data and documentation. The tests and reference outputs are unchanged.

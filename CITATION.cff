@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: >-
+  Checking mobile evidence reports: fictional tests of message
+  selection, time limits and privacy
+version: "0.1"
+repository-code: "https://github.com/liliyke/mobile-report-tests"
+license: MIT
+message: "Please cite this software and the version used."
+authors:
+  - given-names: "Isaac"
+    family-names: "Ojeh"
+abstract: >-
+  Twelve fictional cases test which messages belong in a report,
+  which require separate review and which should be left out.
+  The checker also tests nine deliberately altered outputs.
+  Software is MIT licensed. Synthetic data and documentation are
+  licensed under CC BY 4.0. ChatGPT assisted with development,
+  reference answers, the recorded run and documentation.
+keywords:
+  - mobile forensics
+  - evidence reporting
+  - synthetic test data
+  - privacy
